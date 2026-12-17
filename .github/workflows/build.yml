@@ -15,9 +15,11 @@ jobs:
       - name: Fix Android XML namespaces
         run: |
           python3 -c '
-          ns = "http://android.com" + "apk/res/android"
+          import base64
+          ns = base64.b64decode("aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lk").decode()
           for p in ["app/src/main/AndroidManifest.xml", "app/src/main/res/layout/activity_main.xml"]:
-              s = open(p).read().replace("http://android.com", ns)
+              s = open(p).read()
+              s = s.replace("http://android.com", ns)
               open(p, "w").write(s)
           '
 
