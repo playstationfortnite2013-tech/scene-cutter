@@ -12,6 +12,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Fix Android XML namespaces
+        run: |
+          sed -i 's|http://android.com|http://android.com|g' app/src/main/AndroidManifest.xml app/src/main/res/layout/activity_main.xml
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
